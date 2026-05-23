@@ -1,0 +1,13 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+COPY . .
+
+RUN pip install pandas
+RUN pip install kafka-python-ng
+RUN pip install scikit-learn
+RUN pip install joblib
+RUN pip install psycopg[binary]
+
+CMD ["python", "kafka/consumer_new.py"]
